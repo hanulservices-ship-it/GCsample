@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go to GCash</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f4f6f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .gcash-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: #007DFE;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 125, 254, 0.25);
+      transition: background-color 0.2s ease;
+    }
+    .gcash-btn:active {
+      background-color: #0062cc;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="gcash://" id="gcash-link" class="gcash-btn">Go to GCash</a>
+
+  <script>
+    document.getElementById('gcash-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+      const isAndroid = /android/i.test(userAgent);
+      const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+
+      if (isAndroid) {
+        // Attempt to open GCash app directly
+        window.location.href = "gcash://";
+        
+        // Fallback to Google Play Store if app does not open within 1.5 seconds
+        setTimeout(function() {
+          if (!document.hidden) {
+            window.location.href = "https://google.com";
+          }
+        }, 1500);
+
+      } else if (isIOS) {
+        // Attempt to open GCash app directly
+        window.location.href = "gcash://";
+        
+        // Fallback to Apple App Store if app does not open within 1.5 seconds
+        setTimeout(function() {
+          if (!document.hidden) {
+            window.location.href = "https://apple.com";
+          }
+        }, 1500);
+
+      } else {
+        // Desktop / Other devices redirect to official GCash website
+        window.location.href = "https://gcash.com";
+      }
+    });
+  </script>
+
+</body>
+</html>
