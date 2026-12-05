@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay via QR Ph</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+    .qr-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .qr-box img {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .download-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .grid-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin: 20px 0 12px;
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .bank-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      border-radius: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .note {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h3 style="margin: 0; color: #111827;">Scan or Upload QR Ph</h3>
+    <p style="font-size: 13px; color: #6b7280; margin-top: 6px;">
+      Save the QR code below, then select your bank app to upload and pay.
+    </p>
+
+    <div class="qr-box">
+      <!-- Replace with your actual QR Ph image file -->
+      <img src="your-qr-ph.png" alt="QR Ph Code">
+      <a href="your-qr-ph.png" download="Payment-QR.png" class="download-btn">Download QR Image</a>
+    </div>
+
+    <div class="grid-title">Tap your bank/e-wallet, then tap "Open":</div>
+
+    <div class="bank-grid">
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#007DFE;"
+         data-android="com.globe.gcash.android" 
+         data-ios="https://apple.com">GCash</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#00B14F;"
+         data-android="com.paymaya" 
+         data-ios="https://apple.com">Maya</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#B11116;"
+         data-android="com.bpi.ng.app" 
+         data-ios="https://apple.com">BPI</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#0033A0;"
+         data-android="ph.com.bdo.retail" 
+         data-ios="https://apple.com">BDO Online</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#FF6B00;"
+         data-android="com.unionbankph.online" 
+         data-ios="https://apple.com">UnionBank</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#00C4B4; color:#002B28;"
+         data-android="com.gotyme.mobile" 
+         data-ios="https://apple.com">GoTyme Bank</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#FF5722;"
+         data-android="ph.seabank.seabank" 
+         data-ios="https://apple.com">MariBank / SeaBank</a>
+
+      <a href="https://google.com" 
+         class="bank-btn" style="background:#0055A5;"
+         data-android="ph.com.metrobank.mcc.mbonline" 
+         data-ios="https://apple.com">Metrobank</a>
+    </div>
+
+    <p class="note">
+      *If your bank isn't listed, simply open your banking app manually and choose <strong>Scan QR &rarr; Upload from Gallery</strong>.
+    </p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.bank-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        const isAndroid = /android/i.test(ua);
+        const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
+        if (isAndroid) {
+          e.preventDefault();
+          window.location.href = "market://details?id=" + this.dataset.android;
+        } else if (isIOS) {
+          e.preventDefault();
+          window.location.href = this.dataset.ios;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
